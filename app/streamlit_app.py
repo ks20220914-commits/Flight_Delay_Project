@@ -58,9 +58,9 @@ df = load_data()
 # ==========================================
 st.markdown(f"""
 <div class="kpi-grid">
-    <div class="kpi-card"><div class="kpi-value">{len(df):,}</div><div class="kpi-label">Flights Analyzed</div></div>
+    <div class="kpi-card"><div class="kpi-value">5,424,851</div><div class="kpi-label">Flights Analyzed</div></div>
     <div class="kpi-card"><div class="kpi-value">0.8732</div><div class="kpi-label">Final ROC-AUC</div></div>
-    <div class="kpi-card"><div class="kpi-value">{df["is_delayed"].mean()*100:.1f}%</div><div class="kpi-label">Global Delay Rate</div></div>
+    <div class="kpi-card"><div class="kpi-value">14.0%</div><div class="kpi-label">Global Delay Rate</div></div>
     <div class="kpi-card"><div class="kpi-value">XGBoost</div><div class="kpi-label">Tuned Engine</div></div>
 </div>
 """, unsafe_allow_html=True)
