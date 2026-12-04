@@ -176,30 +176,34 @@ with tabs[0]:
         st.success(f"5. Action: {action}")
 
     st.markdown("#### 📄 Generate Official Report")
-    if st.button("Generate PDF Report"):
-        pdf = FPDF()
-        pdf.add_page()
-        pdf.set_font("Arial", size=15)
-        pdf.cell(200, 10, txt="AeroPredict AI - Flight Analysis Report", ln=True, align='C')
-        pdf.set_font("Arial", size=11)
+if st.button("Generate PDF Report"):
+    # 1. إنشاء الـ PDF في الذاكرة
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial", size=15)
+    pdf.cell(200, 10, txt="AeroPredict AI - Flight Analysis Report", ln=True, align='C')
+    pdf.set_font("Arial", size=11)
     
-        # تنظيف النصوص من أي رموز غريبة أو إيموجي
-        clean_status = "High Risk" if proba > 0.5 else "On-Time"
-        clean_action = "Hold flight & alert crew" if proba > 0.5 else "Proceed normally"
+    # تنظيف النصوص من أي رموز غريبة أو إيموجي
+    clean_status = "High Risk" if proba > 0.5 else "On-Time"
+    clean_action = "Hold flight & alert crew" if proba > 0.5 else "Proceed normally"
     
-        pdf.cell(200, 10, txt=f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}", ln=True, align='L')
-        pdf.cell(200, 10, txt=f"Route: {origin} to {dest} | Carrier: {carrier}", ln=True, align='L')
-        pdf.cell(200, 10, txt=f"Delay Probability: {proba:.1%} ({clean_status})", ln=True, align='L')
-        pdf.cell(200, 10, txt=f"Recommendation: {clean_action}", ln=True, align='L')
+    pdf.cell(200, 10, txt=f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}", ln=True, align='L')
+    pdf.cell(200, 10, txt=f"Route: {origin} to {dest} | Carrier: {carrier}", ln=True, align='L')
+    pdf.cell(200, 10, txt=f"Delay Probability: {proba:.1%} ({clean_status})", ln=True, align='L')
+    pdf.cell(200, 10, txt=f"Recommendation: {clean_action}", ln=True, align='L')
     
-        pdf.output("Flight_Report.pdf")
-    with open("Flight_Report.pdf", "rb") as pdf_file:
-        st.download_button(
-            label="📥 Download PDF Report", 
-            data=pdf_file, 
-            file_name=f"Flight_Report_{origin}_{dest}.pdf", 
-            mime="application/pdf"
-        )
+    # 2. تحويل الـ PDF لـ Bytes عشان يتحفظ في الذاكرة بدل السيرفر
+    pdf_bytes = pdf.output(dest='S').encode('latin-1')
+    
+    # 3. زرار التحميل بيقرا من الذاكرة مباشرة
+    st.download_button(
+        label="📥 Download PDF Report", 
+        data=pdf_bytes, 
+        file_name=f"Flight_Report_{origin}_{dest}.pdf", 
+        mime="application/pdf"
+    )
+    
         
 # ----------------- TAB 2: COMPARISON (7 PARTS) -----------------
 with tabs[1]:
